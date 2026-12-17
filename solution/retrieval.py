@@ -1,21 +1,26 @@
-"""Keyword search (BM25) whose score is scaled to 0..1.
+"""Hybrid search: keywords (BM25) plus embedding similarity, with one score from 0 to 1.
 
 A raw BM25 score has no fixed meaning, so it cannot tell us "nothing matches". We divide it by the
 best score this query could possibly reach. Query words that the knowledge base has never seen stay
 in the divisor, so unfamiliar tickets get low scores and the assistant can say it does not know.
+
+Keywords catch exact names and error codes; embeddings catch the same problem in other words.
 """
 import math
 from collections import Counter
 
-from . import config
+from . import config, embedder
 from .text import clauses, codes, tokens
 
 K1, B = 1.2, 0.4
+MAX_CLAUSES = 12      # keeps very long tickets fast
 
 
 class Retriever:
-    def __init__(self, docs: list[dict]):
-        self.docs = docs
+    def __init__(self, docs: list[dict], vectors=None):
+        self.docs, self.vectors = docs, vectors
+        self.mode = "bm25" if vectors is None else "hybrid"
+        self.limits = config.SEARCH[self.mode]
         # The problem text counts twice: new tickets describe problems, not fixes.
         self.bags = [Counter(tokens(" ".join([d["problem"], d["problem"], d["root_cause"], d["solution"],
                                               *d["steps"]]))) for d in docs]
@@ -35,17 +40,31 @@ class Retriever:
             out.append(sum(self.idf[w] * bag[w] * (K1 + 1) / (bag[w] + norm) for w in terms if w in bag) / best)
         return out
 
-    def scores(self, query: str) -> list[float]:
-        wanted = set(codes(query))
-        return [min(1.0, s + (config.CODE_BONUS if wanted & set(d["codes"]) else 0.0))
-                for s, d in zip(self._bm25(query), self.docs)]
+    def _semantic(self, queries: list[str]) -> list[list[float]]:
+        low, high = config.COSINE_RANGE
+        cosines = embedder.encode_queries(queries) @ self.vectors.T
+        return ((cosines - low) / (high - low)).clip(0, 1).tolist()
+
+    def scores(self, queries: list[str]) -> list[list[float]]:
+        """One list of document scores per query."""
+        rows = [self._bm25(q) for q in queries]
+        if self.vectors is not None:
+            w = config.KEYWORD_WEIGHT
+            rows = [[w * k + (1 - w) * s for k, s in zip(*pair)] for pair in zip(rows, self._semantic(queries))]
+        for q, row in zip(queries, rows):
+            wanted = set(codes(q))
+            for i, d in enumerate(self.docs):
+                if wanted & set(d["codes"]):
+                    # An exact error code always counts as a match, even when extra text dilutes the rest.
+                    row[i] = min(1.0, max(row[i] + self.limits["code_bonus"], self.limits["min_score"]))
+        return rows
 
     def search(self, query: str, k: int = 8) -> list[dict]:
         """Best documents for the whole ticket and for each of its clauses."""
-        best = self.scores(query)
+        best, *parts = self.scores([query, *clauses(query)[:MAX_CLAUSES]])
         clause_of = [None] * len(best)
-        for number, clause in enumerate(clauses(query)):
-            for i, s in enumerate(self.scores(clause)):
+        for number, row in enumerate(parts):
+            for i, s in enumerate(row):
                 if 0.9 * s > best[i]:
                     best[i], clause_of[i] = 0.9 * s, number
         order = sorted(range(len(best)), key=lambda i: (-best[i], i))[:k]

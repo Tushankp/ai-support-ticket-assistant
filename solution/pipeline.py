@@ -2,13 +2,13 @@
 import logging
 import time
 
-from . import answer, config, decide
+from . import answer, decide, embedder
 from .privacy import LeakGuard
 from .retrieval import Retriever
 from .text import ticket_text
 
 log = logging.getLogger(__name__)
-MODEL_NAME = "none (BM25 + rules)"
+MODEL_NAMES = {"bm25": "none (BM25 + rules)", "hybrid": "none (BM25 + embeddings + rules)"}
 
 
 def confidence(sources: list[dict], hits: list[dict], clear: bool) -> float:
@@ -24,7 +24,7 @@ def confidence(sources: list[dict], hits: list[dict], clear: bool) -> float:
 
 class Assistant:
     def __init__(self, docs: list[dict]):
-        self.retriever = Retriever(docs)
+        self.retriever = Retriever(docs, embedder.doc_vectors(docs))
         self.guard = LeakGuard.from_docs(docs)
 
     def predict(self, ticket: dict) -> dict:
@@ -35,18 +35,23 @@ class Assistant:
             log.warning("ticket %s failed: %r", ticket.get("ticket_id"), exc)
             result = manual_fallback(str(ticket.get("ticket_id") or "UNKNOWN"))
         result["telemetry"] = {"latency_ms": round((time.perf_counter() - start) * 1000, 2), "input_tokens": 0,
-                               "output_tokens": 0, "cost_usd": 0.0, "model": MODEL_NAME}
+                               "output_tokens": 0, "cost_usd": 0.0, "model": MODEL_NAMES[self.retriever.mode]}
         return result
 
     def _analyse(self, ticket: dict) -> dict:
         if ticket.get("_damaged"):
             raise ValueError("input line is not a valid ticket")
         text = ticket_text(ticket)
+        limits = self.retriever.limits
+        if decide.is_sensitive(text):
+            _, sure, reason = decide.scope(text, [], 0)
+            return {**manual_fallback(ticket["ticket_id"]), "solution": dict(answer.SENSITIVE_ANSWER),
+                    "solvable_by_ai": {"value": False, "confidence": sure, "reason": reason}}
         hits = self.retriever.search(text)
-        solvable, scope_confidence, reason = decide.scope(text, hits)
+        solvable, scope_confidence, reason = decide.scope(text, hits, limits["min_score"])
         module = decide.module_of(ticket, hits)
         clear = decide.clarity(ticket, module)
-        sources = decide.choose_sources(hits) if solvable else []
+        sources = decide.choose_sources(hits, limits) if solvable else []
         technical = solvable and decide.needs_developer(text, sources)
         public = answer.public_solution(sources, solvable=solvable, clear=clear["is_clear"], technical=technical,
                                         missing=clear["missing_information"], module=module)
@@ -61,7 +66,7 @@ class Assistant:
             "technical_solution": answer.technical_solution(sources, technical),
             "citations": _citations(sources),
             "similar_ticket_ids": [h["doc"]["id"] for h in hits
-                                   if h["doc"]["type"] == "ticket" and h["score"] >= config.MIN_SCORE][:3],
+                                   if h["doc"]["type"] == "ticket" and h["score"] >= limits["min_score"]][:3],
             "confidence": confidence(sources, hits, clear["is_clear"]),
         }
 

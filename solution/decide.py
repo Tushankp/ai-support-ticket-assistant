@@ -32,11 +32,27 @@ DETAILS = {
 }
 
 
-def scope(text: str, hits: list[dict]) -> tuple[bool, float, str]:
+# Not an ERP matter at all, and urgent: a person must see it, and we must not ask for order numbers.
+SENSITIVE_RE = re.compile(r"\brap(?:e|ed|ist)\b|\bsexual|\bharass|\bmolest|\bsuicid|\bself.?harm|\bkill (?:my|him|her)self\b"
+                          r"|\bdomestic violence\b|\b(?:physically |sexually )?assault(?:ed)?\b"
+                          r"|\bthreaten(?:ed|ing|s)? (?:me|to (?:kill|hurt|hit))\b", re.I)
+SPAM_RE = re.compile(r"\blottery\b|\bclaim (?:your|my|the) (?:prize|reward|gift)|\byou(?:'ve| have)? won\b"
+                     r"|\bfree (?:iphone|gift card)\b|\b(?:earn|make) money (?:fast|online)\b", re.I)
+
+
+def is_sensitive(text: str) -> bool:
+    return bool(SENSITIVE_RE.search(text))
+
+
+def scope(text: str, hits: list[dict], min_score: float) -> tuple[bool, float, str]:
+    if is_sensitive(text):
+        return False, 0.95, "This may be about someone's safety or wellbeing, so a person must handle it urgently."
+    if SPAM_RE.search(text):
+        return False, 0.85, "This looks like unrelated or promotional text, not a support problem."
     for pattern, label in REQUEST_PATTERNS:
         if re.search(pattern, text, re.I):
             return False, 0.85, f"This looks like {label}, not a standard support problem, so a person must handle it."
-    if hits and hits[0]["doc"]["handoff"] and hits[0]["score"] >= config.MIN_SCORE:
+    if hits and hits[0]["doc"]["handoff"] and hits[0]["score"] >= min_score:
         return False, 0.7, "Similar past tickets were handed to another team instead of being solved by support."
     return True, 0.8, "It describes a problem or question about using the ERP, which the assistant should attempt."
 
@@ -55,15 +71,15 @@ def clarity(ticket: dict, module: str) -> dict:
             "suggested_rewrite": f"{text.rstrip('.')}. Additional details - {blanks}."}
 
 
-def choose_sources(hits: list[dict]) -> list[dict]:
+def choose_sources(hits: list[dict], limits: dict) -> list[dict]:
     """The best source, plus others only when another part of the ticket has its own strong match."""
-    usable = [h for h in hits if h["score"] >= config.MIN_SCORE and not h["doc"]["handoff"] and h["doc"]["actionable"]]
+    usable = [h for h in hits if h["score"] >= limits["min_score"] and not h["doc"]["handoff"] and h["doc"]["actionable"]]
     chosen = usable[:1]
     for h in usable[1:]:
         if len(chosen) == config.MAX_CITATIONS:
             break
         new_part = h["clause"] is not None and all(h["clause"] != c["clause"] for c in chosen)
-        if new_part and h["score"] >= config.SECOND_MIN_SCORE:
+        if new_part and h["score"] >= limits["second_min_score"]:
             chosen.append(h)
     return chosen
 

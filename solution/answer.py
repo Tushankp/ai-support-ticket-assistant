@@ -7,6 +7,16 @@ MODULE_NAMES = {"finance": "finance", "inventory": "inventory", "sales": "sales"
                 "hr_payroll": "HR and payroll", "other": "system"}
 
 
+SENSITIVE_ANSWER = {
+    "summary": "Thank you for telling us. This is not something an automated assistant should answer, "
+               "so it needs a person's urgent attention.",
+    "steps": ["If anyone is in immediate danger, call your local emergency number now.",
+              "If it is about your workplace, you can also contact HR or someone you trust directly. "
+              "You do not need to share details in this ticket."],
+    "audience": "client",
+}
+
+
 def _sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
 

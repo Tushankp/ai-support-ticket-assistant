@@ -6,13 +6,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TICKETS = ROOT / "data" / "tickets" / "past_tickets.json"
 DEFAULT_MODULES = ROOT / "data" / "modules"
 INDEX_PATH = ROOT / "index" / "kb.json"
+VECTORS_PATH = ROOT / "index" / "vectors.npz"
+EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
 MODULES = ("finance", "inventory", "sales", "procurement", "hr_payroll")
 
 # Retrieval (scores are 0..1, see retrieval.py)
-MIN_SCORE = 0.30          # below this the knowledge base has no usable answer
-SECOND_MIN_SCORE = 0.36   # a second source must be stronger, because it answers only part of the ticket
-CODE_BONUS = 0.35         # added when the ticket and the source share an error code
+# min_score: below this the knowledge base has no usable answer
+# second_min_score: a second source must be stronger, because it answers only part of the ticket
+# code_bonus: added when the ticket and the source share an error code
+SEARCH = {
+    "bm25": {"min_score": 0.30, "second_min_score": 0.36, "code_bonus": 0.35},
+    "hybrid": {"min_score": 0.46, "second_min_score": 0.56, "code_bonus": 0.20},
+}
+KEYWORD_WEIGHT = 0.3      # the rest is the weight of the embedding similarity
+COSINE_RANGE = (0.5, 0.9)   # bge similarities live in this band; it is stretched to 0..1
 MAX_CITATIONS = 3
 
 # Clarity: fewer informative words than this means the ticket is too vague
@@ -28,6 +36,11 @@ def load_env(path: Path = ROOT / ".env") -> None:
         if line and not line.startswith("#") and "=" in line:
             key, value = line.split("=", 1)
             os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+
+
+def search_mode() -> str:
+    mode = os.environ.get("SEARCH_MODE", "hybrid").lower()
+    return mode if mode in SEARCH else "hybrid"
 
 
 def candidate_name() -> str:

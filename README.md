@@ -3,17 +3,21 @@
 Reads an ERP support ticket, finds similar solved problems, proposes a safe answer, and keeps developer fixes
 private. The original task description is in [docs/ASSIGNMENT.md](docs/ASSIGNMENT.md).
 
-**Current version: V1, keyword search and rules, no LLM.**
+**Current version: V2, hybrid search (keywords + local embeddings) and rules, no LLM.**
 
 ## Setup
 
-Python 3.10 or newer. V1 needs no packages and no API key.
+Python 3.10 or newer. No API key is needed yet.
 
 ```bash
 git clone <this repository>
 cd <repository folder>
+pip install -r requirements.txt
 cp .env.example .env      # optional: set CANDIDATE_NAME
 ```
+
+The first `index` run downloads a small embedding model (about 130 MB). It runs on a CPU. If it is not available,
+search falls back to keywords only. Set `SEARCH_MODE=bm25` to force that.
 
 ## Commands
 
@@ -34,7 +38,8 @@ Add `--details` to `evaluate` to see what was wrong for each ticket. Run the tes
 | File | Job |
 |---|---|
 | `solution/kb.py` | Builds the index: one document per past ticket, one per module note bullet |
-| `solution/retrieval.py` | BM25 search with scores scaled to 0..1, for the whole ticket and for each clause |
+| `solution/retrieval.py` | Hybrid search with scores scaled to 0..1, for the whole ticket and for each clause |
+| `solution/embedder.py` | Local embedding model and cached vectors |
 | `solution/decide.py` | Scope, clarity, sources, module and developer decisions |
 | `solution/answer.py` | Builds the public answer and the separate developer fix |
 | `solution/privacy.py` | Leak check and role-based view |

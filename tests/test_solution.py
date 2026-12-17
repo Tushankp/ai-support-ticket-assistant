@@ -1,14 +1,17 @@
 """Run with: python -m unittest"""
 import copy
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from solution import config, kb, metrics, privacy
+from solution import config, decide, kb, metrics, privacy
 from solution.pipeline import Assistant
+from solution.text import ticket_text
 
 ROOT = config.ROOT
 sys.path.insert(0, str(ROOT / "validation"))
@@ -84,6 +87,22 @@ class AssistantTest(unittest.TestCase):
         for t in ({"ticket_id": "T-90001"}, {}, {"ticket_id": "T-90002", "subject": "", "description": ""},
                   {"ticket_id": "T-90003", "subject": 5, "description": "\u0938\u094d\u091f\u0949\u0915 " * 4000}):
             self.assertEqual(validate(self.assistant.predict(t), SCHEMA), [])
+
+
+    def test_sensitive_ticket_goes_to_a_person_without_order_questions(self):
+        for text in ("my manager is sexually harassing me", "I want to kill myself", "rape"):
+            p = self.assistant.predict({"ticket_id": "T-90010", "subject": "help", "description": text})
+            self.assertEqual((p["visibility"], p["citations"], p["clarity"]["missing_information"]), ("manual", [], []))
+            self.assertIn("emergency", json.dumps(privacy.view(p, "client")))
+
+    def test_ordinary_words_are_not_flagged_as_sensitive(self):
+        for t in PAST + [i["input"] for i in DEV + PRACTICE]:
+            self.assertFalse(decide.is_sensitive(ticket_text(t)), t["ticket_id"])
+
+    def test_keyword_search_still_works_without_the_model(self):
+        with mock.patch.dict(os.environ, {"SEARCH_MODE": "bm25"}):
+            p = Assistant(self.docs).predict(PRACTICE[1]["input"])
+        self.assertEqual(p["citations"][0]["id"], "T-10038")
 
 
 class MetricsTest(unittest.TestCase):

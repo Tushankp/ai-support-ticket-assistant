@@ -5,15 +5,17 @@ import re
 import sys
 from pathlib import Path
 
-from . import config, demo, kb, metrics, privacy
+from . import config, demo, embedder, kb, metrics, privacy
 from .pipeline import Assistant
 
 
 def cmd_index(a) -> int:
     docs = kb.build(Path(a.tickets))
     kb.save(docs)
+    vectors = embedder.doc_vectors(docs)
     tickets = sum(d["type"] == "ticket" for d in docs)
-    print(f"Indexed {tickets} tickets and {len(docs) - tickets} note passages")
+    print(f"Indexed {tickets} tickets and {len(docs) - tickets} note passages "
+          f"({'keyword search only' if vectors is None else 'keywords + embeddings'})")
     return 0
 
 
