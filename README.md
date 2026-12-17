@@ -25,6 +25,8 @@ python -m solution view --predictions predictions.jsonl --ticket-id T-90001 --ro
 python -m solution view --predictions predictions.jsonl --ticket-id T-90001 --role developer --user dev_17 --assigned-to dev_17
 ```
 
+To type in a ticket and see the result live, run `python -m solution raise`.
+
 Add `--details` to `evaluate` to see what was wrong for each ticket. Run the tests with `python -m unittest`.
 
 ## Code map
@@ -36,5 +38,6 @@ Add `--details` to `evaluate` to see what was wrong for each ticket. Run the tes
 | `solution/decide.py` | Scope, clarity, sources, module and developer decisions |
 | `solution/answer.py` | Builds the public answer and the separate developer fix |
 | `solution/privacy.py` | Leak check and role-based view |
+| `solution/demo.py` | The interactive `raise` command |
 | `solution/pipeline.py` | Runs the steps for one ticket; a failed ticket goes to a person |
 | `tests/data/` | 32 extra test tickets, never added to the knowledge base |

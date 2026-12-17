@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import config, kb, metrics, privacy
+from . import config, demo, kb, metrics, privacy
 from .pipeline import Assistant
 
 
@@ -79,6 +79,15 @@ def cmd_view(a) -> int:
     return 1
 
 
+def cmd_raise(a) -> int:
+    try:
+        demo.run(Assistant(kb.load()), a.subject, a.description, a.client_id, a.module)
+    except (EOFError, KeyboardInterrupt):
+        print("\nCancelled")
+        return 1
+    return 0
+
+
 def main(argv=None) -> int:
     config.load_env()
     if hasattr(sys.stdout, "reconfigure"):
@@ -104,5 +113,11 @@ def main(argv=None) -> int:
     p.add_argument("--user")
     p.add_argument("--assigned-to")
     p.set_defaults(run=cmd_view)
+    p = sub.add_parser("raise", help="type in one ticket and see the result in the terminal")
+    p.add_argument("--subject")
+    p.add_argument("--description")
+    p.add_argument("--client-id")
+    p.add_argument("--module", choices=config.MODULES)
+    p.set_defaults(run=cmd_raise)
     args = ap.parse_args(argv)
     return args.run(args)
