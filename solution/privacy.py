@@ -58,7 +58,8 @@ def view(prediction: dict, role: str, user: str | None = None, assigned_to: str 
     if secret:
         strings = [secret.get("root_cause_hypothesis", ""), *secret.get("fix_steps", []),
                    *secret.get("affected_components", [])]
-    solution = LeakGuard(strings).clean(prediction.get("solution"))
+    guard = LeakGuard(strings)
+    solution = guard.clean(prediction.get("solution"))
     out = {
         "ticket_id": prediction["ticket_id"], "role": role,
         "module": prediction["classification"]["module"],
@@ -71,6 +72,8 @@ def view(prediction: dict, role: str, user: str | None = None, assigned_to: str 
     }
     if role != "client":
         out["confidence"] = prediction["confidence"]
+        reason = prediction["solvable_by_ai"]["reason"]
+        out["problem_summary"] = SAFE_TEXT if guard.leaks(reason) else reason
         # IDs only: a quote or a search trace could contain part of a fix.
         out["source_ids"] = [c["id"] for c in prediction["citations"]]
     if technical:

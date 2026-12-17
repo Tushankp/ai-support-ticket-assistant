@@ -29,7 +29,8 @@ def public_steps(doc: dict) -> list[str]:
 
 
 def public_solution(sources: list[dict], *, solvable: bool, clear: bool, technical: bool, missing: list[str],
-                    module: str) -> dict:
+                    module: str, written: tuple[str, list[str]] | None = None) -> dict:
+    """`written` is the text drafted by the LLM from the public sources; without it the sources are quoted."""
     if not solvable:
         return {"summary": "This request needs a person. It has been passed to the support team to arrange the next step.",
                 "steps": [], "audience": "client"}
@@ -37,8 +38,11 @@ def public_solution(sources: list[dict], *, solvable: bool, clear: bool, technic
     prefix = "" if clear else "If your details confirm the same cause: "
     # Only sources that were NOT fixed by a developer may supply public text.
     safe = [s["doc"] for s in sources if not s["doc"]["developer"]]
-    for doc in safe:
-        steps += [prefix + s for s in public_steps(doc)]
+    if written and written[1] and safe:
+        steps += [prefix + s for s in written[1]]
+    else:
+        for doc in safe:
+            steps += [prefix + s for s in public_steps(doc)]
     audience = "support" if safe and clear else "client"
     if technical:
         summary = f"This {MODULE_NAMES[module]} issue needs our technical team and has been escalated to them."
@@ -48,6 +52,8 @@ def public_solution(sources: list[dict], *, solvable: bool, clear: bool, technic
         steps.append("Keep the document numbers, dates and screenshots ready, and do not make correcting entries.")
     elif not clear:
         summary = "We need more information before we can confirm the cause. A similar known problem exists."
+    elif written and written[0] and safe:
+        summary = written[0]
     elif safe[0]["type"] == "ticket":
         summary = f"This matches a known problem. Likely cause: {safe[0]['root_cause']}"
     else:
@@ -68,5 +74,6 @@ def technical_solution(sources: list[dict], technical: bool) -> dict | None:
     for d in docs:
         fix += [s.replace("Assigned developer only: ", "") for s in _sentences(d["solution"])[1:]] or d["steps"]
     found = {i for d in docs for i in IDENTIFIER_RE.findall(d["solution"])}
-    return {"root_cause_hypothesis": " ".join(d["root_cause"] for d in docs), "fix_steps": fix,
+    return {"root_cause_hypothesis": " ".join(d["root_cause"] for d in docs),
+            "fix_steps": [s[:1].upper() + s[1:] for s in fix],
             "affected_components": sorted(i for i in found if not i.startswith("HF-"))}

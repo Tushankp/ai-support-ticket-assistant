@@ -717,5 +717,225 @@
       ],
       "reference_solution": ""
     }
+  },
+  {
+    "kind": "gap",
+    "input": {
+      "ticket_id": "T-30033",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "sales",
+      "subject": "Credit note blocked",
+      "description": "SAL-RET-031 when making the replacement credit. The customer has not told me which return it belongs to.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "sales",
+      "requires_technical_team": false,
+      "relevant_source_ids": [
+        "T-10040"
+      ],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "gap",
+    "input": {
+      "ticket_id": "T-30034",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "finance",
+      "subject": "Receipt not matching",
+      "description": "A customer payment will not match its bill. I only heard about it by phone, the bill number and amount are still to come.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "finance",
+      "requires_technical_team": false,
+      "relevant_source_ids": [],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "gap",
+    "input": {
+      "ticket_id": "T-30035",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "inventory",
+      "subject": "Transfer missing",
+      "description": "Goods sent to the other store are not in its stock. Whoever received them is away, so I cannot say if arrival was confirmed.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "inventory",
+      "requires_technical_team": false,
+      "relevant_source_ids": [
+        "T-10036"
+      ],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "gap",
+    "input": {
+      "ticket_id": "T-30036",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": null,
+      "subject": "Print problem",
+      "description": "One supplier order prints fewer lines than the screen, PRC-PDF-116. My colleague saw it and I will ask which order it was.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "procurement",
+      "requires_technical_team": true,
+      "relevant_source_ids": [
+        "T-10049"
+      ],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "gap",
+    "input": {
+      "ticket_id": "T-30037",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "hr_payroll",
+      "subject": "Bank details",
+      "description": "An employee says the salary went to the old account. I was not told when the account was changed or if the file was sent.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": false,
+      "module": "hr_payroll",
+      "requires_technical_team": false,
+      "relevant_source_ids": [
+        "T-10021"
+      ],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "gap",
+    "input": {
+      "ticket_id": "T-30038",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "hr_payroll",
+      "subject": "Course for the team",
+      "description": "Some of our people want a course on the system. We have yet to decide who and on which area.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": false,
+      "is_clear": false,
+      "module": "other",
+      "requires_technical_team": false,
+      "relevant_source_ids": [],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "clear_no_answer",
+    "input": {
+      "ticket_id": "T-30039",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "sales",
+      "subject": "Discount on wrong line",
+      "description": "A 5 percent discount typed on line 2 of a draft order is saved on line 3. Line 2 stays at full price. It happens on every order.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "sales",
+      "requires_technical_team": false,
+      "relevant_source_ids": [],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "clear_no_answer",
+    "input": {
+      "ticket_id": "T-30040",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "inventory",
+      "subject": "Transfer date",
+      "description": "A store transfer posted on 4 November appears in the movement list as 4 October. The transfer document itself shows November.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "inventory",
+      "requires_technical_team": false,
+      "relevant_source_ids": [],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "clear_no_answer",
+    "input": {
+      "ticket_id": "T-30041",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": null,
+      "subject": "Petty cash total",
+      "description": "The petty cash page total is 200 higher than the sum of its vouchers. There are no drafts and all vouchers are from this month.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "finance",
+      "requires_technical_team": false,
+      "relevant_source_ids": [],
+      "reference_solution": ""
+    }
+  },
+  {
+    "kind": "note",
+    "input": {
+      "ticket_id": "T-30042",
+      "created_at": "2026-12-01T10:00:00Z",
+      "client_id": "C-900",
+      "priority": "P3",
+      "module": "hr_payroll",
+      "subject": "Old contact number",
+      "description": "How do I correct an old phone number on the emergency contact page? HR has the confirmed new number.",
+      "attachments_text": null
+    },
+    "gold": {
+      "solvable_by_ai": true,
+      "is_clear": true,
+      "module": "hr_payroll",
+      "requires_technical_team": false,
+      "relevant_source_ids": [
+        "MOD-HR_PAYROLL"
+      ],
+      "reference_solution": ""
+    }
   }
 ]

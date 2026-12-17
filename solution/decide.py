@@ -40,13 +40,14 @@ SPAM_RE = re.compile(r"\blottery\b|\bclaim (?:your|my|the) (?:prize|reward|gift)
                      r"|\bfree (?:iphone|gift card)\b|\b(?:earn|make) money (?:fast|online)\b", re.I)
 
 
+SENSITIVE_REASON = "This may be about someone's safety or wellbeing, so a person must handle it urgently."
+
+
 def is_sensitive(text: str) -> bool:
     return bool(SENSITIVE_RE.search(text))
 
 
 def scope(text: str, hits: list[dict], min_score: float) -> tuple[bool, float, str]:
-    if is_sensitive(text):
-        return False, 0.95, "This may be about someone's safety or wellbeing, so a person must handle it urgently."
     if SPAM_RE.search(text):
         return False, 0.85, "This looks like unrelated or promotional text, not a support problem."
     for pattern, label in REQUEST_PATTERNS:
@@ -57,18 +58,29 @@ def scope(text: str, hits: list[dict], min_score: float) -> tuple[bool, float, s
     return True, 0.8, "It describes a problem or question about using the ERP, which the assistant should attempt."
 
 
+def declares_gap(text: str) -> bool:
+    """The client says that a fact is missing."""
+    return bool(DECLARED_GAP_RE.search(text.replace("\u2019", "'")))
+
+
 def clarity(ticket: dict, module: str) -> dict:
     text = ticket_text(ticket)
     vague = len(informative_words(text)) < config.MIN_INFORMATIVE_WORDS
-    if not (vague or DECLARED_GAP_RE.search(text.replace("\u2019", "'"))):
-        return {"is_clear": True, "missing_information": [], "suggested_rewrite": None}
+    is_clear = not (vague or declares_gap(text))
     missing = ["what you were doing and what happened instead"] if vague else []
     missing += DETAILS[module]
     if not codes(text):
         missing.append("exact error message or a screenshot")
+    return clarity_result(text, module, is_clear, missing, None)
+
+
+def clarity_result(text: str, module: str, is_clear: bool, missing: list[str], rewrite: str | None) -> dict:
+    if is_clear:
+        return {"is_clear": True, "missing_information": [], "suggested_rewrite": None}
+    missing = missing or list(DETAILS[module])
     blanks = "; ".join(f"{m}: [please fill in]" for m in missing)
     return {"is_clear": False, "missing_information": missing,
-            "suggested_rewrite": f"{text.rstrip('.')}. Additional details - {blanks}."}
+            "suggested_rewrite": rewrite or f"{text.rstrip('.')}. Additional details - {blanks}."}
 
 
 def choose_sources(hits: list[dict], limits: dict) -> list[dict]:

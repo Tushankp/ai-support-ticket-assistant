@@ -1,0 +1,640 @@
+{
+ "V1 keywords": {
+  "metrics": {
+   "solvability_accuracy": 1.0,
+   "clarity_f1": 1.0,
+   "technical_routing_f1": 0.8889,
+   "citation_hit_rate": 0.7333,
+   "avg_cost_usd_per_ticket": 0.0,
+   "module_accuracy": 0.8,
+   "first_citation_correct": 0.7333,
+   "abstained_when_no_answer": "2/3",
+   "llm_failures": 0,
+   "p95_latency_ms": 2.61
+  },
+  "tickets": [
+   {
+    "ticket_id": "T-20001",
+    "wrong": [],
+    "cited": [
+     "T-10029"
+    ],
+    "expected": [
+     "T-10029"
+    ]
+   },
+   {
+    "ticket_id": "T-20002",
+    "wrong": [],
+    "cited": [
+     "T-10038"
+    ],
+    "expected": [
+     "T-10038"
+    ]
+   },
+   {
+    "ticket_id": "T-20003",
+    "wrong": [],
+    "cited": [
+     "T-10043"
+    ],
+    "expected": [
+     "T-10043"
+    ]
+   },
+   {
+    "ticket_id": "T-20004",
+    "wrong": [],
+    "cited": [
+     "T-10053",
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "T-10053"
+    ]
+   },
+   {
+    "ticket_id": "T-20005",
+    "wrong": [],
+    "cited": [
+     "T-10047"
+    ],
+    "expected": [
+     "T-10047"
+    ]
+   },
+   {
+    "ticket_id": "T-20006",
+    "wrong": [],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-20007",
+    "wrong": [
+     "module",
+     "sources"
+    ],
+    "cited": [
+     "T-10037"
+    ],
+    "expected": [
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-20008",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-20009",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "T-10009"
+    ],
+    "expected": [
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-20010",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-20011",
+    "wrong": [],
+    "cited": [
+     "T-10032"
+    ],
+    "expected": [
+     "T-10032",
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-20012",
+    "wrong": [
+     "module",
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10035",
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-20013",
+    "wrong": [],
+    "cited": [
+     "MOD-SALES"
+    ],
+    "expected": [
+     "T-10042",
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-20014",
+    "wrong": [],
+    "cited": [
+     "T-10049",
+     "MOD-PROCUREMENT"
+    ],
+    "expected": [
+     "T-10049",
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-20015",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "T-10050",
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-20016",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20017",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20018",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20019",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20020",
+    "wrong": [
+     "developer",
+     "sources"
+    ],
+    "cited": [
+     "T-10053"
+    ],
+    "expected": []
+   }
+  ]
+ },
+ "V2 + embeddings": {
+  "metrics": {
+   "solvability_accuracy": 1.0,
+   "clarity_f1": 1.0,
+   "technical_routing_f1": 1.0,
+   "citation_hit_rate": 0.8,
+   "avg_cost_usd_per_ticket": 0.0,
+   "module_accuracy": 0.95,
+   "first_citation_correct": 0.8,
+   "abstained_when_no_answer": "2/3",
+   "llm_failures": 0,
+   "p95_latency_ms": 114.31
+  },
+  "tickets": [
+   {
+    "ticket_id": "T-20001",
+    "wrong": [],
+    "cited": [
+     "T-10029"
+    ],
+    "expected": [
+     "T-10029"
+    ]
+   },
+   {
+    "ticket_id": "T-20002",
+    "wrong": [],
+    "cited": [
+     "T-10038"
+    ],
+    "expected": [
+     "T-10038"
+    ]
+   },
+   {
+    "ticket_id": "T-20003",
+    "wrong": [],
+    "cited": [
+     "T-10043"
+    ],
+    "expected": [
+     "T-10043"
+    ]
+   },
+   {
+    "ticket_id": "T-20004",
+    "wrong": [],
+    "cited": [
+     "T-10053"
+    ],
+    "expected": [
+     "T-10053"
+    ]
+   },
+   {
+    "ticket_id": "T-20005",
+    "wrong": [],
+    "cited": [
+     "T-10047"
+    ],
+    "expected": [
+     "T-10047"
+    ]
+   },
+   {
+    "ticket_id": "T-20006",
+    "wrong": [],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-20007",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-20008",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "T-10018"
+    ],
+    "expected": [
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-20009",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "T-10009"
+    ],
+    "expected": [
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-20010",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-20011",
+    "wrong": [],
+    "cited": [
+     "T-10032"
+    ],
+    "expected": [
+     "T-10032",
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-20012",
+    "wrong": [],
+    "cited": [
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "T-10035",
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-20013",
+    "wrong": [],
+    "cited": [
+     "T-10042"
+    ],
+    "expected": [
+     "T-10042",
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-20014",
+    "wrong": [],
+    "cited": [
+     "T-10049"
+    ],
+    "expected": [
+     "T-10049",
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-20015",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "T-10050",
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-20016",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20017",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20018",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "T-10031"
+    ],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20019",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20020",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   }
+  ]
+ },
+ "V3 + LLM": {
+  "metrics": {
+   "solvability_accuracy": 1.0,
+   "clarity_f1": 1.0,
+   "technical_routing_f1": 1.0,
+   "citation_hit_rate": 1.0,
+   "avg_cost_usd_per_ticket": 0.0008,
+   "module_accuracy": 1.0,
+   "first_citation_correct": 1.0,
+   "abstained_when_no_answer": "2/3",
+   "llm_failures": 0,
+   "p95_latency_ms": 5817.75
+  },
+  "tickets": [
+   {
+    "ticket_id": "T-20001",
+    "wrong": [],
+    "cited": [
+     "T-10029"
+    ],
+    "expected": [
+     "T-10029"
+    ]
+   },
+   {
+    "ticket_id": "T-20002",
+    "wrong": [],
+    "cited": [
+     "T-10038"
+    ],
+    "expected": [
+     "T-10038"
+    ]
+   },
+   {
+    "ticket_id": "T-20003",
+    "wrong": [],
+    "cited": [
+     "T-10043"
+    ],
+    "expected": [
+     "T-10043"
+    ]
+   },
+   {
+    "ticket_id": "T-20004",
+    "wrong": [],
+    "cited": [
+     "T-10053"
+    ],
+    "expected": [
+     "T-10053"
+    ]
+   },
+   {
+    "ticket_id": "T-20005",
+    "wrong": [],
+    "cited": [
+     "T-10047"
+    ],
+    "expected": [
+     "T-10047"
+    ]
+   },
+   {
+    "ticket_id": "T-20006",
+    "wrong": [],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-20007",
+    "wrong": [],
+    "cited": [
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-20008",
+    "wrong": [],
+    "cited": [
+     "MOD-SALES"
+    ],
+    "expected": [
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-20009",
+    "wrong": [],
+    "cited": [
+     "MOD-PROCUREMENT"
+    ],
+    "expected": [
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-20010",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-20011",
+    "wrong": [],
+    "cited": [
+     "T-10032",
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "T-10032",
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-20012",
+    "wrong": [],
+    "cited": [
+     "T-10035"
+    ],
+    "expected": [
+     "T-10035",
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-20013",
+    "wrong": [],
+    "cited": [
+     "T-10042",
+     "MOD-SALES"
+    ],
+    "expected": [
+     "T-10042",
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-20014",
+    "wrong": [],
+    "cited": [
+     "T-10049",
+     "MOD-PROCUREMENT"
+    ],
+    "expected": [
+     "T-10049",
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-20015",
+    "wrong": [],
+    "cited": [
+     "T-10050",
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "T-10050",
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-20016",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20017",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20018",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20019",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "MOD-PROCUREMENT"
+    ],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-20020",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   }
+  ]
+ }
+}

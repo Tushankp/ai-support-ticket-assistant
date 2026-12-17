@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TICKETS = ROOT / "data" / "tickets" / "past_tickets.json"
 DEFAULT_MODULES = ROOT / "data" / "modules"
 INDEX_PATH = ROOT / "index" / "kb.json"
+RESULTS = ROOT / "results"          # output of the compare command, shown in the web page
 VECTORS_PATH = ROOT / "index" / "vectors.npz"
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
@@ -22,6 +23,12 @@ SEARCH = {
 KEYWORD_WEIGHT = 0.3      # the rest is the weight of the embedding similarity
 COSINE_RANGE = (0.5, 0.9)   # bge similarities live in this band; it is stretched to 0..1
 MAX_CITATIONS = 3
+
+# LLM step
+LLM_TIMEOUT = 12.0        # seconds for all attempts; leaves room for rules inside the 15 second target
+LLM_BACKUP_AFTER = 4.0    # seconds before a slow main model gets help from the backup model
+LLM_CANDIDATES = 10       # sources shown to the model
+MAX_TICKET_CHARS = 4000   # per field
 
 # Clarity: fewer informative words than this means the ticket is too vague
 MIN_INFORMATIVE_WORDS = 5

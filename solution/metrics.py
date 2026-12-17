@@ -34,5 +34,6 @@ def extra(predictions: list[dict], golds: list[dict]) -> dict:
         "module_accuracy": round(sum(p["classification"]["module"] == g["module"] for p, g in rows) / len(rows), 4),
         "first_citation_correct": round(first / max(1, len(sourced)), 4),
         "abstained_when_no_answer": f"{sum(not p['citations'] for p in no_answer)}/{len(no_answer)}",
+        "llm_failures": sum("failed" in p["telemetry"]["model"] for p in predictions),
         "p95_latency_ms": latency[-(-95 * len(latency) // 100) - 1],
     }

@@ -1,0 +1,1255 @@
+{
+ "V1 keywords": {
+  "metrics": {
+   "solvability_accuracy": 0.9286,
+   "clarity_f1": 0.4615,
+   "technical_routing_f1": 0.8571,
+   "citation_hit_rate": 0.8148,
+   "avg_cost_usd_per_ticket": 0.0,
+   "module_accuracy": 0.6905,
+   "first_citation_correct": 0.7778,
+   "abstained_when_no_answer": "8/10",
+   "llm_failures": 0,
+   "p95_latency_ms": 2.17
+  },
+  "tickets": [
+   {
+    "ticket_id": "T-30001",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10001"
+    ]
+   },
+   {
+    "ticket_id": "T-30002",
+    "wrong": [],
+    "cited": [
+     "T-10006"
+    ],
+    "expected": [
+     "T-10006"
+    ]
+   },
+   {
+    "ticket_id": "T-30003",
+    "wrong": [
+     "module"
+    ],
+    "cited": [
+     "T-10051",
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "T-10051"
+    ]
+   },
+   {
+    "ticket_id": "T-30004",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10042"
+    ]
+   },
+   {
+    "ticket_id": "T-30005",
+    "wrong": [],
+    "cited": [
+     "T-10033"
+    ],
+    "expected": [
+     "T-10033"
+    ]
+   },
+   {
+    "ticket_id": "T-30006",
+    "wrong": [
+     "module",
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10048"
+    ]
+   },
+   {
+    "ticket_id": "T-30007",
+    "wrong": [],
+    "cited": [
+     "T-10037"
+    ],
+    "expected": [
+     "T-10037"
+    ]
+   },
+   {
+    "ticket_id": "T-30008",
+    "wrong": [
+     "module"
+    ],
+    "cited": [
+     "T-10056"
+    ],
+    "expected": [
+     "T-10056"
+    ]
+   },
+   {
+    "ticket_id": "T-30009",
+    "wrong": [],
+    "cited": [
+     "T-10034"
+    ],
+    "expected": [
+     "T-10034"
+    ]
+   },
+   {
+    "ticket_id": "T-30010",
+    "wrong": [
+     "developer",
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10039"
+    ]
+   },
+   {
+    "ticket_id": "T-30011",
+    "wrong": [
+     "developer",
+     "module",
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10058"
+    ]
+   },
+   {
+    "ticket_id": "T-30012",
+    "wrong": [],
+    "cited": [
+     "T-10002"
+    ],
+    "expected": [
+     "T-10002",
+     "T-10015"
+    ]
+   },
+   {
+    "ticket_id": "T-30013",
+    "wrong": [],
+    "cited": [
+     "T-10004"
+    ],
+    "expected": [
+     "T-10004"
+    ]
+   },
+   {
+    "ticket_id": "T-30014",
+    "wrong": [
+     "module"
+    ],
+    "cited": [
+     "T-10019",
+     "MOD-PROCUREMENT"
+    ],
+    "expected": [
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-30015",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-30016",
+    "wrong": [],
+    "cited": [
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-30017",
+    "wrong": [],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-30018",
+    "wrong": [],
+    "cited": [
+     "MOD-SALES"
+    ],
+    "expected": [
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-30019",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30020",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30021",
+    "wrong": [],
+    "cited": [
+     "T-10035"
+    ],
+    "expected": [
+     "T-10035"
+    ]
+   },
+   {
+    "ticket_id": "T-30022",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30023",
+    "wrong": [],
+    "cited": [
+     "T-10030",
+     "MOD-FINANCE",
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "T-10030",
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-30024",
+    "wrong": [],
+    "cited": [
+     "T-10039",
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "T-10039",
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-30025",
+    "wrong": [
+     "solvable",
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30026",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30027",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30028",
+    "wrong": [
+     "solvable",
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30029",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30030",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30031",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30032",
+    "wrong": [],
+    "cited": [
+     "T-10043"
+    ],
+    "expected": [
+     "T-10043"
+    ]
+   },
+   {
+    "ticket_id": "T-30033",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10040"
+    ],
+    "expected": [
+     "T-10040"
+    ]
+   },
+   {
+    "ticket_id": "T-30034",
+    "wrong": [
+     "clarity",
+     "sources"
+    ],
+    "cited": [
+     "T-10016"
+    ],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30035",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10036"
+    ],
+    "expected": [
+     "T-10036"
+    ]
+   },
+   {
+    "ticket_id": "T-30036",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10049"
+    ],
+    "expected": [
+     "T-10049"
+    ]
+   },
+   {
+    "ticket_id": "T-30037",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10021"
+    ],
+    "expected": [
+     "T-10021"
+    ]
+   },
+   {
+    "ticket_id": "T-30038",
+    "wrong": [
+     "solvable",
+     "clarity",
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30039",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30040",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30041",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30042",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   }
+  ]
+ },
+ "V2 + embeddings": {
+  "metrics": {
+   "solvability_accuracy": 0.9286,
+   "clarity_f1": 0.4615,
+   "technical_routing_f1": 0.9333,
+   "citation_hit_rate": 0.9259,
+   "avg_cost_usd_per_ticket": 0.0,
+   "module_accuracy": 0.7381,
+   "first_citation_correct": 0.9259,
+   "abstained_when_no_answer": "8/10",
+   "llm_failures": 0,
+   "p95_latency_ms": 108.23
+  },
+  "tickets": [
+   {
+    "ticket_id": "T-30001",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10001"
+    ]
+   },
+   {
+    "ticket_id": "T-30002",
+    "wrong": [],
+    "cited": [
+     "T-10006"
+    ],
+    "expected": [
+     "T-10006"
+    ]
+   },
+   {
+    "ticket_id": "T-30003",
+    "wrong": [
+     "module"
+    ],
+    "cited": [
+     "T-10051"
+    ],
+    "expected": [
+     "T-10051"
+    ]
+   },
+   {
+    "ticket_id": "T-30004",
+    "wrong": [],
+    "cited": [
+     "T-10042"
+    ],
+    "expected": [
+     "T-10042"
+    ]
+   },
+   {
+    "ticket_id": "T-30005",
+    "wrong": [
+     "module"
+    ],
+    "cited": [
+     "T-10033"
+    ],
+    "expected": [
+     "T-10033"
+    ]
+   },
+   {
+    "ticket_id": "T-30006",
+    "wrong": [],
+    "cited": [
+     "T-10048"
+    ],
+    "expected": [
+     "T-10048"
+    ]
+   },
+   {
+    "ticket_id": "T-30007",
+    "wrong": [],
+    "cited": [
+     "T-10037"
+    ],
+    "expected": [
+     "T-10037"
+    ]
+   },
+   {
+    "ticket_id": "T-30008",
+    "wrong": [
+     "module"
+    ],
+    "cited": [
+     "T-10056"
+    ],
+    "expected": [
+     "T-10056"
+    ]
+   },
+   {
+    "ticket_id": "T-30009",
+    "wrong": [],
+    "cited": [
+     "T-10034"
+    ],
+    "expected": [
+     "T-10034"
+    ]
+   },
+   {
+    "ticket_id": "T-30010",
+    "wrong": [],
+    "cited": [
+     "T-10039"
+    ],
+    "expected": [
+     "T-10039"
+    ]
+   },
+   {
+    "ticket_id": "T-30011",
+    "wrong": [
+     "developer",
+     "module",
+     "sources"
+    ],
+    "cited": [],
+    "expected": [
+     "T-10058"
+    ]
+   },
+   {
+    "ticket_id": "T-30012",
+    "wrong": [],
+    "cited": [
+     "T-10002"
+    ],
+    "expected": [
+     "T-10002",
+     "T-10015"
+    ]
+   },
+   {
+    "ticket_id": "T-30013",
+    "wrong": [],
+    "cited": [
+     "T-10004"
+    ],
+    "expected": [
+     "T-10004"
+    ]
+   },
+   {
+    "ticket_id": "T-30014",
+    "wrong": [],
+    "cited": [
+     "MOD-PROCUREMENT",
+     "T-10019"
+    ],
+    "expected": [
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-30015",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-30016",
+    "wrong": [],
+    "cited": [
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-30017",
+    "wrong": [],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-30018",
+    "wrong": [],
+    "cited": [
+     "MOD-SALES"
+    ],
+    "expected": [
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-30019",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30020",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30021",
+    "wrong": [],
+    "cited": [
+     "T-10035"
+    ],
+    "expected": [
+     "T-10035"
+    ]
+   },
+   {
+    "ticket_id": "T-30022",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30023",
+    "wrong": [],
+    "cited": [
+     "T-10030",
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "T-10030",
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-30024",
+    "wrong": [],
+    "cited": [
+     "T-10039",
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "T-10039",
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-30025",
+    "wrong": [
+     "solvable",
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30026",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30027",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30028",
+    "wrong": [
+     "solvable",
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30029",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30030",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30031",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30032",
+    "wrong": [],
+    "cited": [
+     "T-10043"
+    ],
+    "expected": [
+     "T-10043"
+    ]
+   },
+   {
+    "ticket_id": "T-30033",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10040"
+    ],
+    "expected": [
+     "T-10040"
+    ]
+   },
+   {
+    "ticket_id": "T-30034",
+    "wrong": [
+     "clarity",
+     "sources"
+    ],
+    "cited": [
+     "T-10016"
+    ],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30035",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10036"
+    ],
+    "expected": [
+     "T-10036"
+    ]
+   },
+   {
+    "ticket_id": "T-30036",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10049"
+    ],
+    "expected": [
+     "T-10049"
+    ]
+   },
+   {
+    "ticket_id": "T-30037",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10021"
+    ],
+    "expected": [
+     "T-10021"
+    ]
+   },
+   {
+    "ticket_id": "T-30038",
+    "wrong": [
+     "solvable",
+     "clarity",
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30039",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "T-10046"
+    ],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30040",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30041",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30042",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   }
+  ]
+ },
+ "V3 + LLM": {
+  "metrics": {
+   "solvability_accuracy": 1.0,
+   "clarity_f1": 0.9474,
+   "technical_routing_f1": 1.0,
+   "citation_hit_rate": 1.0,
+   "avg_cost_usd_per_ticket": 0.0008,
+   "module_accuracy": 0.9286,
+   "first_citation_correct": 1.0,
+   "abstained_when_no_answer": "9/10",
+   "llm_failures": 0,
+   "p95_latency_ms": 6579.08
+  },
+  "tickets": [
+   {
+    "ticket_id": "T-30001",
+    "wrong": [],
+    "cited": [
+     "T-10001"
+    ],
+    "expected": [
+     "T-10001"
+    ]
+   },
+   {
+    "ticket_id": "T-30002",
+    "wrong": [
+     "module"
+    ],
+    "cited": [
+     "T-10006"
+    ],
+    "expected": [
+     "T-10006"
+    ]
+   },
+   {
+    "ticket_id": "T-30003",
+    "wrong": [],
+    "cited": [
+     "T-10051"
+    ],
+    "expected": [
+     "T-10051"
+    ]
+   },
+   {
+    "ticket_id": "T-30004",
+    "wrong": [],
+    "cited": [
+     "T-10042"
+    ],
+    "expected": [
+     "T-10042"
+    ]
+   },
+   {
+    "ticket_id": "T-30005",
+    "wrong": [],
+    "cited": [
+     "T-10033"
+    ],
+    "expected": [
+     "T-10033"
+    ]
+   },
+   {
+    "ticket_id": "T-30006",
+    "wrong": [],
+    "cited": [
+     "T-10048"
+    ],
+    "expected": [
+     "T-10048"
+    ]
+   },
+   {
+    "ticket_id": "T-30007",
+    "wrong": [],
+    "cited": [
+     "T-10037"
+    ],
+    "expected": [
+     "T-10037"
+    ]
+   },
+   {
+    "ticket_id": "T-30008",
+    "wrong": [],
+    "cited": [
+     "T-10056"
+    ],
+    "expected": [
+     "T-10056"
+    ]
+   },
+   {
+    "ticket_id": "T-30009",
+    "wrong": [],
+    "cited": [
+     "T-10034"
+    ],
+    "expected": [
+     "T-10034"
+    ]
+   },
+   {
+    "ticket_id": "T-30010",
+    "wrong": [],
+    "cited": [
+     "T-10039"
+    ],
+    "expected": [
+     "T-10039"
+    ]
+   },
+   {
+    "ticket_id": "T-30011",
+    "wrong": [],
+    "cited": [
+     "T-10058"
+    ],
+    "expected": [
+     "T-10058"
+    ]
+   },
+   {
+    "ticket_id": "T-30012",
+    "wrong": [],
+    "cited": [
+     "T-10002"
+    ],
+    "expected": [
+     "T-10002",
+     "T-10015"
+    ]
+   },
+   {
+    "ticket_id": "T-30013",
+    "wrong": [],
+    "cited": [
+     "T-10004"
+    ],
+    "expected": [
+     "T-10004"
+    ]
+   },
+   {
+    "ticket_id": "T-30014",
+    "wrong": [],
+    "cited": [
+     "MOD-PROCUREMENT"
+    ],
+    "expected": [
+     "MOD-PROCUREMENT"
+    ]
+   },
+   {
+    "ticket_id": "T-30015",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   },
+   {
+    "ticket_id": "T-30016",
+    "wrong": [],
+    "cited": [
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-30017",
+    "wrong": [],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-30018",
+    "wrong": [],
+    "cited": [
+     "MOD-SALES"
+    ],
+    "expected": [
+     "MOD-SALES"
+    ]
+   },
+   {
+    "ticket_id": "T-30019",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30020",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30021",
+    "wrong": [],
+    "cited": [
+     "T-10035"
+    ],
+    "expected": [
+     "T-10035"
+    ]
+   },
+   {
+    "ticket_id": "T-30022",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30023",
+    "wrong": [],
+    "cited": [
+     "T-10030",
+     "MOD-FINANCE"
+    ],
+    "expected": [
+     "T-10030",
+     "MOD-FINANCE"
+    ]
+   },
+   {
+    "ticket_id": "T-30024",
+    "wrong": [],
+    "cited": [
+     "T-10039",
+     "MOD-INVENTORY"
+    ],
+    "expected": [
+     "T-10039",
+     "MOD-INVENTORY"
+    ]
+   },
+   {
+    "ticket_id": "T-30025",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30026",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30027",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30028",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30029",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30030",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30031",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30032",
+    "wrong": [],
+    "cited": [
+     "T-10043"
+    ],
+    "expected": [
+     "T-10043"
+    ]
+   },
+   {
+    "ticket_id": "T-30033",
+    "wrong": [],
+    "cited": [
+     "T-10040"
+    ],
+    "expected": [
+     "T-10040"
+    ]
+   },
+   {
+    "ticket_id": "T-30034",
+    "wrong": [
+     "sources"
+    ],
+    "cited": [
+     "MOD-FINANCE"
+    ],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30035",
+    "wrong": [
+     "clarity"
+    ],
+    "cited": [
+     "T-10036"
+    ],
+    "expected": [
+     "T-10036"
+    ]
+   },
+   {
+    "ticket_id": "T-30036",
+    "wrong": [],
+    "cited": [
+     "T-10049"
+    ],
+    "expected": [
+     "T-10049"
+    ]
+   },
+   {
+    "ticket_id": "T-30037",
+    "wrong": [],
+    "cited": [
+     "T-10021"
+    ],
+    "expected": [
+     "T-10021"
+    ]
+   },
+   {
+    "ticket_id": "T-30038",
+    "wrong": [
+     "module"
+    ],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30039",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30040",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30041",
+    "wrong": [],
+    "cited": [],
+    "expected": []
+   },
+   {
+    "ticket_id": "T-30042",
+    "wrong": [],
+    "cited": [
+     "MOD-HR_PAYROLL"
+    ],
+    "expected": [
+     "MOD-HR_PAYROLL"
+    ]
+   }
+  ]
+ }
+}

@@ -5,11 +5,13 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from solution import config, decide, kb, metrics, privacy
+from solution.llm import LLM, LLMError, Reply
 from solution.pipeline import Assistant
 from solution.text import ticket_text
 
@@ -105,6 +107,94 @@ class AssistantTest(unittest.TestCase):
         self.assertEqual(p["citations"][0]["id"], "T-10038")
 
 
+class FakeLLM:
+    """Stands in for the real model, so that tests need no key and no network."""
+    model = "fake"
+
+    def __init__(self, **changes):
+        self.reply = {"in_scope": True, "scope_reason": "ok", "sensitive": False, "module": "sales",
+                      "states_specific_request": True, "missing_fact_quote": None,
+                      "missing_information": [], "suggested_rewrite": None, "sources": ["S1"], "summary": "", "steps": []}
+        self.reply.update(changes)
+        self.prompts = []
+
+    def pace(self):
+        pass
+
+    def ask(self, system, user, schema):
+        self.prompts.append(system + user)
+        return Reply(self.reply, 100, 10, 0.001, 0.5)
+
+
+class LLMStepTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.docs = kb.build(config.DEFAULT_TICKETS)
+
+    def test_the_model_never_receives_a_developer_fix(self):
+        fake = FakeLLM()
+        assistant = Assistant(self.docs, fake)
+        for i in DEV + PRACTICE:
+            assistant.predict(i["input"])
+        sent = " ".join(fake.prompts).lower()
+        self.assertEqual([x for x in SECRETS if x in sent], [])
+
+    def test_a_bad_reply_cannot_leak_or_invent_sources(self):
+        fake = FakeLLM(sources=["S1", "S99", "T-10002"], summary="Run HF-9.2.6-044 on SO_SAVE_REQUEST",
+                       steps=["Restart so-save-handler", "Wait for news"], scope_reason="Use SO_SAVE_REQUEST")
+        p = Assistant(self.docs, fake).predict(PRACTICE[2]["input"])
+        self.assertEqual(validate(p, SCHEMA), [])
+        self.assertEqual(len(p["citations"]), 1)
+        public = json.dumps({k: v for k, v in p.items() if k != "technical_solution"}).lower()
+        self.assertEqual([x for x in SECRETS if x in public], [])
+
+    def test_unclear_needs_a_real_quote(self):
+        ticket = {"ticket_id": "T-1", "subject": "Labels", "description": "Labels repeat. I will send the item code later."}
+        for quote, clear in (("I will send the item code later", False), ("no idea about the item", True), (None, True)):
+            p = Assistant(self.docs, FakeLLM(missing_fact_quote=quote)).predict(ticket)
+            self.assertEqual(p["clarity"]["is_clear"], clear, quote)
+
+    def test_rules_take_over_when_the_model_fails(self):
+        fake = FakeLLM()
+        fake.ask = mock.Mock(side_effect=LLMError("HTTP 429"))
+        p = Assistant(self.docs, fake).predict(PRACTICE[1]["input"])
+        self.assertEqual(p["citations"][0]["id"], "T-10038")
+        self.assertIn("failed", p["telemetry"]["model"])
+
+    def test_sensitive_text_is_not_sent_to_the_model(self):
+        fake = FakeLLM()
+        Assistant(self.docs, fake).predict({"ticket_id": "T-1", "subject": "x", "description": "I was assaulted"})
+        self.assertEqual(fake.prompts, [])
+
+
+class LLMClientTest(unittest.TestCase):
+    """The main model fails or is slow: the backup model must answer in time."""
+    GOOD = ({"choices": [{"message": {"content": "{\"a\": 1}"}}], "usage": {}}, "backup", "", True)
+
+    def ask(self, main_result, delay=0.0):
+        with mock.patch.dict(os.environ, {"LLM_CACHE": "0"}), mock.patch.object(config, "LLM_BACKUP_AFTER", 0.2):
+            client = LLM("gemini")
+            def call(body, model, timeout):
+                if model == client.model:
+                    time.sleep(delay)
+                    return main_result
+                return self.GOOD
+            client._call = call
+            return client.ask("s", "u", {}, timeout=3)
+
+    def test_backup_answers_when_the_main_model_is_busy(self):
+        self.assertEqual(self.ask((None, "main", "HTTP 503", True)).model, "backup")
+
+    def test_backup_answers_when_the_main_model_is_slow(self):
+        start = time.perf_counter()
+        self.assertEqual(self.ask(self.GOOD, delay=2).model, "backup")
+        self.assertLess(time.perf_counter() - start, 1.5)
+
+    def test_a_wrong_key_fails_at_once(self):
+        with self.assertRaises(LLMError):
+            self.ask((None, "main", "HTTP 401", False))
+
+
 class MetricsTest(unittest.TestCase):
     def test_f1_special_cases(self):
         self.assertEqual(metrics.f1([(False, False)]), 1.0)
@@ -115,7 +205,7 @@ class MetricsTest(unittest.TestCase):
 class CommandTest(unittest.TestCase):
     def run_cli(self, *args):
         return subprocess.run([sys.executable, "-m", "solution", *args], cwd=ROOT, capture_output=True,
-                              text=True, encoding="utf-8")
+                              text=True, encoding="utf-8", env={**os.environ, "LLM_PROVIDER": "none"})
 
     def test_index_is_repeatable(self):
         contents = []
